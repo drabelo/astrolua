@@ -3,6 +3,11 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
+  # The weekly refresh pushes with GITHUB_TOKEN, and GitHub does not start
+  # push-triggered workflows for those commits, so deploy when it finishes.
+  workflow_run:
+    workflows: ["Refresh weekly horoscopes"]
+    types: [completed]
   workflow_dispatch:
 
 permissions:
